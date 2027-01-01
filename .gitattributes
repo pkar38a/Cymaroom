@@ -1,0 +1,4 @@
+* text=auto
+*.bat -text
+*.png binary
+*.pdf binary

@@ -1,0 +1,179 @@
+{
+ "dimensions": [
+  10.0,
+  7.0,
+  3.5
+ ],
+ "temperature": 20,
+ "humidity": 50,
+ "high_bands": {
+  "1000": "auto",
+  "2000": "auto",
+  "4000": "auto"
+ },
+ "auto_max_hours": 2,
+ "ppw_high": 10,
+ "seed": 1,
+ "materials": {
+  "Plaster on masonry": {
+   "id": "f2",
+   "cat": "finish",
+   "name": "Plaster on masonry",
+   "model": "table",
+   "params": {},
+   "scattering": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "alpha": [
+    0.01,
+    0.01,
+    0.02,
+    0.02,
+    0.03,
+    0.04,
+    0.05
+   ]
+  },
+  "Slotted wood 3/16, 50 mm mineral wool": {
+   "id": "s1",
+   "cat": "slotted",
+   "name": "Slotted wood 3/16, 50 mm mineral wool",
+   "model": "slotted",
+   "params": {
+    "t": 16,
+    "w": 3,
+    "b": 16,
+    "fabric": 200,
+    "tp": 50,
+    "sigma": 10000,
+    "gap": 0
+   },
+   "scattering": [
+    0.05,
+    0.05,
+    0.05,
+    0.1,
+    0.15,
+    0.25,
+    0.3
+   ],
+   "alpha": [
+    0.072,
+    0.21,
+    0.509,
+    0.883,
+    0.789,
+    0.434,
+    0.214
+   ]
+  },
+  "Wood floor, glued": {
+   "id": "f6",
+   "cat": "finish",
+   "name": "Wood floor, glued",
+   "model": "table",
+   "params": {},
+   "scattering": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "alpha": [
+    0.04,
+    0.04,
+    0.04,
+    0.07,
+    0.06,
+    0.06,
+    0.07
+   ]
+  },
+  "Perforated plasterboard 8/18 with 50 mm mineral wool": {
+   "id": "d2",
+   "cat": "perforated",
+   "name": "Perforated plasterboard 8/18 with 50 mm mineral wool",
+   "model": "perforated",
+   "params": {
+    "t": 12.5,
+    "d": 8,
+    "b": 18,
+    "fabric": 300,
+    "tp": 50,
+    "sigma": 10000,
+    "gap": 150
+   },
+   "scattering": [
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "alpha": [
+    0.223,
+    0.544,
+    0.867,
+    0.869,
+    0.761,
+    0.497,
+    0.218
+   ]
+  }
+ },
+ "surfaces": {
+  "x0": "Plaster on masonry",
+  "x1": "Slotted wood 3/16, 50 mm mineral wool",
+  "y0": "Plaster on masonry",
+  "y1": "Plaster on masonry",
+  "floor": "Wood floor, glued",
+  "ceiling": "Perforated plasterboard 8/18 with 50 mm mineral wool"
+ },
+ "maps": [
+  {"name": "Map 1", "kind": "z", "at": 1.2}
+ ],
+ "Lw": [
+  90,
+  90,
+  90,
+  90,
+  90,
+  90,
+  90
+ ],
+ "sources": {
+  "S1": [
+   1.5,
+   3.0,
+   1.5
+  ]
+ },
+ "receivers": {
+  "R1": [
+   4.0,
+   4.2,
+   1.2
+  ],
+  "R2": [
+   6.5,
+   2.6,
+   1.2
+  ],
+  "R3": [
+   8.7,
+   5.4,
+   1.2
+  ]
+ }
+}

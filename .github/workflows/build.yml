@@ -1,0 +1,51 @@
+name: Build Windows program
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: "1"
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt pyinstaller
+      - run: pyinstaller packaging/cymaroom.spec --noconfirm
+      - name: Test the built program
+        run: python tests/smoke.py dist/CymaRoom
+      - name: Make the installer
+        run: |
+          function Find-Iscc { Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup *\ISCC.exe", "$env:ProgramFiles\Inno Setup *\ISCC.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName }
+          $iscc = Find-Iscc
+          if (-not $iscc) { choco install innosetup -y --no-progress; $iscc = Find-Iscc }
+          if (-not $iscc) { throw "Inno Setup was not found" }
+          $v = python -c "import cymaroom; print(cymaroom.VERSION)"
+          & $iscc "/DVersion=$v" packaging\installer.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CymaRoom-Setup
+          path: dist/*-Setup.exe
+          if-no-files-found: error
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $exe = (Get-Item dist/*-Setup.exe).FullName
+          gh release view $tag *> $null
+          if ($LASTEXITCODE) { gh release create $tag $exe --title "CymaRoom $tag" --generate-notes }
+          else { gh release upload $tag $exe --clobber }
+          exit $LASTEXITCODE

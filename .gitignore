@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+/build/
+/dist/
+
+# Your own work: never published by accident
+/project.json
+/project.json.tmp
+/model.*
+/inge.new
+/port.txt
+*_results/
+*.cymaroom
+*.kymaproj
+*.igz
+cymaroom_path.txt
+cymaroom_errors.log
+
